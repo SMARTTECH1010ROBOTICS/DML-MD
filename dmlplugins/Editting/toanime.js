@@ -99,11 +99,15 @@ ${body}
             const { url: imageUrl } = await uploadImage(media);
 
             // 7️⃣ Anime API
+            const fgsiApiKey = process.env.FGSI_API_KEY;
+            if (!fgsiApiKey) {
+                return m.reply("⚠️ FGSI_API_KEY environment variable is not set.");
+            }
             const apiResponse = await axios.get(
                 'https://fgsi.koyeb.app/api/ai/image/toAnime',
                 {
                     params: {
-                        apikey: 'fgsiapi-2dcdfa06-6d',
+                        apikey: fgsiApiKey,
                         url: imageUrl
                     },
                     responseType: 'arraybuffer',

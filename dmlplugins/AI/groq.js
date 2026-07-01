@@ -6,7 +6,11 @@ module.exports = async (context) => {
     }
 
     try {
-        const groq = new Groq({ apiKey: process.env.GROQ_API_KEY || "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" });
+        const groqApiKey = process.env.GROQ_API_KEY;
+        if (!groqApiKey) {
+            return m.reply("GROQ_API_KEY environment variable is not set. Please configure it.");
+        }
+        const groq = new Groq({ apiKey: groqApiKey });
 
         const model = process.env.GROQ_MODEL || "llama3-8b-8192";
         const systemMessage = process.env.GROQ_SYSTEM_MSG || "Make sure the answer is simple and easy to understand.";

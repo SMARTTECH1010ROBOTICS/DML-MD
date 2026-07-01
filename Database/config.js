@@ -137,6 +137,11 @@ async function getGroupSettings(jid) {
 }
 
 async function updateGroupSetting(jid, key, value) {
+    const allowedKeys = ['antidelete', 'gcpresence', 'events', 'antidemote', 'antipromote'];
+    if (!allowedKeys.includes(key)) {
+        console.error(`❌ Invalid group setting key: ${key}`);
+        return;
+    }
     try {
         await pool.query(`
             INSERT INTO group_settings (jid, ${key})
