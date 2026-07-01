@@ -81,5 +81,7 @@ module.exports = async (client, m) => {
                 });
             }
         }
-    } catch (err) {}
+    } catch (err) {
+        console.error('DML-MD Anti-Status-Mention Error:', err.message);
+    }
 };

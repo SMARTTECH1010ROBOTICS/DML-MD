@@ -111,7 +111,9 @@ module.exports = {
                         delete: loadingMsg.key
                     });
                 }
-            } catch {}
+            } catch (e) {
+                console.error('DML-MD Imagine: Failed to delete loading message:', e.message);
+            }
 
             let errorMessage = 'Something went wrong';
 

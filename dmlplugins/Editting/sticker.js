@@ -80,8 +80,8 @@ module.exports = async (context) => {
                 await client.sendMessage(m.chat, { react: { text: '✅', key: m.key } });
                 await client.sendMessage(m.chat, { sticker: buffer }, { quoted: m });
 
-                await fs.unlink(mediaPath).catch(() => {});
-                if (mediaPath !== tempFile) await fs.unlink(tempFile).catch(() => {});
+                await fs.unlink(mediaPath).catch((e) => console.error('DML-MD Sticker: Cleanup failed:', e.message));
+                if (mediaPath !== tempFile) await fs.unlink(tempFile).catch((e) => console.error('DML-MD Sticker: Cleanup failed:', e.message));
 
             } catch (error) {
                 console.error(`Sticker error: ${error.message}`);

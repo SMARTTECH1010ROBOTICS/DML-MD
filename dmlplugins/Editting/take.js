@@ -99,7 +99,7 @@ ${body}
                     { quoted: m }
                 );
 
-                await fs.unlink(tempFile).catch(() => {});
+                await fs.unlink(tempFile).catch((e) => console.error('DML-MD Take: Cleanup failed:', e.message));
 
             } catch (error) {
 

@@ -69,7 +69,9 @@ module.exports = async (context) => {
        
         try {
             if (loadingMsg) await client.sendMessage(m.chat, { delete: loadingMsg.key });
-        } catch (e) {}
+        } catch (e) {
+            console.error('DML-MD Vision: Failed to delete loading message:', e.message);
+        }
         
         await client.sendMessage(m.chat, { react: { text: '❌', key: m.key } });
         await m.reply(`Analysis failed spectacularly. Error: ${err.message}\n\nTry again when you've collected more than two brain cells.`);

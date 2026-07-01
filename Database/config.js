@@ -98,8 +98,10 @@ async function updateSetting(key, value) {
             ON CONFLICT (key) DO UPDATE 
             SET value = EXCLUDED.value;
         `, [key, valueToStore]);
+        return true;
     } catch (error) {
         console.error(`❌ Error updating global setting: ${key}: ${error}`);
+        return false;
     }
 }
 
@@ -144,40 +146,50 @@ async function updateGroupSetting(jid, key, value) {
             ON CONFLICT (jid) DO UPDATE 
             SET ${key} = EXCLUDED.${key};
         `, [jid, value]);
+        return true;
     } catch (error) {
         console.error(`❌ Error updating group setting ${key} for ${jid}: ${error}`);
+        return false;
     }
 }
 
 async function banUser(num) {
     try {
         await pool.query(`INSERT INTO banned_users (num) VALUES ($1) ON CONFLICT (num) DO NOTHING;`, [num]);
+        return true;
     } catch (error) {
         console.error(`❌ Error banning user ${num}: ${error}`);
+        return false;
     }
 }
 
 async function unbanUser(num) {
     try {
         await pool.query(`DELETE FROM banned_users WHERE num = $1;`, [num]);
+        return true;
     } catch (error) {
         console.error(`❌ Error unbanning user ${num}: ${error}`);
+        return false;
     }
 }
 
 async function addSudoUser(num) {
     try {
         await pool.query(`INSERT INTO sudo_users (num) VALUES ($1) ON CONFLICT (num) DO NOTHING;`, [num]);
+        return true;
     } catch (error) {
         console.error(`❌ Error adding sudo user ${num}: ${error}`);
+        return false;
     }
 }
 
 async function removeSudoUser(num) {
     try {
         await pool.query(`DELETE FROM sudo_users WHERE num = $1;`, [num]);
+        return true;
     } catch (error) {
         console.error(`❌ Error removing sudo user ${num}: ${error}`);
+        return false;
     }
 }
 
@@ -197,8 +209,10 @@ async function saveConversation(num, role, message) {
             'INSERT INTO conversation_history (num, role, message) VALUES ($1, $2, $3)',
             [num, role, message]
         );
+        return true;
     } catch (error) {
         console.error(`❌ Error saving conversation for ${num}: ${error}`);
+        return false;
     }
 }
 
@@ -218,8 +232,10 @@ async function getRecentMessages(num) {
 async function deleteUserHistory(num) {
     try {
         await pool.query('DELETE FROM conversation_history WHERE num = $1', [num]);
+        return true;
     } catch (error) {
         console.error(`❌ Error deleting conversation history for ${num}: ${error}`);
+        return false;
     }
 }
 
@@ -233,7 +249,10 @@ async function getBannedUsers() {
     }
 }
 
-initializeDatabase().catch(err => console.error(`❌ Database initialization failed: ${err}`));
+initializeDatabase().catch(err => {
+    console.error(`❌ Database initialization failed: ${err}`);
+    process.exit(1);
+});
 
 module.exports = {
     addSudoUser,
