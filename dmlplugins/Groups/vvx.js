@@ -33,7 +33,9 @@ module.exports = async (context) => {
 
         try {
             fs.unlinkSync(returnedPath);
-        } catch (e) {}
+        } catch (e) {
+            console.error('DML-MD VVX: Failed to clean up temp file:', e.message);
+        }
     } catch (error) {
         console.error('VVX Error:', error);
         m.reply('Failed to retrieve view-once media.');

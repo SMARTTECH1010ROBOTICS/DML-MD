@@ -88,7 +88,9 @@ module.exports = toxic = async (client, m, chatUpdate, store) => {
             try {
                 const params = JSON.parse(m.message.interactiveResponseMessage.nativeFlowResponseMessage.paramsJson);
                 body = params.id || body;
-            } catch (e) {}
+            } catch (e) {
+                console.error('DML-MD: Failed to parse nativeFlowResponseMessage params:', e.message);
+            }
         }
 
         if (m.message?.templateButtonReplyMessage?.selectedId) {
@@ -120,7 +122,10 @@ module.exports = toxic = async (client, m, chatUpdate, store) => {
 
         try {
             m.isGroup = m.chat.endsWith("g.us");
-            m.metadata = m.isGroup ? await client.groupMetadata(m.chat).catch(e => {}) : {};
+            m.metadata = m.isGroup ? await client.groupMetadata(m.chat).catch(e => {
+                console.error('DML-MD: Failed to fetch group metadata for', m.chat, ':', e.message);
+                return {};
+            }) : {};
             const participants = m.metadata?.participants || [];
             m.isAdmin = Boolean(participants.find(p => p.admin !== null && p.jid === m.sender));
             m.isBotAdmin = Boolean(participants.find(p => p.admin !== null && p.jid === botNumber));
@@ -190,7 +195,9 @@ module.exports = toxic = async (client, m, chatUpdate, store) => {
                     }
                 });
                 return;
-            } catch (e) {}
+            } catch (e) {
+                console.error('DML-MD: Error in owner eval middleware:', e.message);
+            }
         }
 
         if (cmd) {
@@ -338,7 +345,9 @@ module.exports = toxic = async (client, m, chatUpdate, store) => {
                                 mentions: [sender]
                             });
                         }
-                    } catch (error) {}
+                    } catch (error) {
+                        console.error('DML-MD: Failed to forward antidelete notification:', error.message);
+                    }
                 }
             }
         }
@@ -358,7 +367,9 @@ if (cmd) {
     await commands[resolvedCommandName](context);
 }
 
-    } catch (err) {}
+    } catch (err) {
+        console.error('DML-MD: Unhandled error in message handler:', err);
+    }
 
     process.on('uncaughtException', function (err) {
         let e = String(err);
@@ -369,5 +380,6 @@ if (cmd) {
         if (e.includes("Connection Closed")) return;
         if (e.includes("Timed Out")) return;
         if (e.includes("Value not found")) return;
+        console.error('DML-MD: Uncaught exception:', err);
     });
 };

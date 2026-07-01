@@ -105,6 +105,6 @@ module.exports = async (client, m) => {
             }
         }
     } catch (err) {
-        // Silent fail — DML-MD doesn't whine 
+        console.error('DML-MD Antilink Error:', err.message);
     }
 };

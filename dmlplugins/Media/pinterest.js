@@ -37,7 +37,9 @@ module.exports = {
           }, { quoted: i === 0 ? m : null });
           
           await new Promise(resolve => setTimeout(resolve, 500));
-        } catch {}
+        } catch (e) {
+          console.error(`DML-MD Pinterest: Failed to send image ${i + 1}:`, e.message);
+        }
       }
 
     } catch (error) {

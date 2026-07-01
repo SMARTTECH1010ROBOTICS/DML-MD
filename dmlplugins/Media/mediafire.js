@@ -21,7 +21,8 @@ async function MediaFire(url, options) {
     hasil.push({ nama, mime, size, link });
     return hasil;
   } catch (err) {
-    return err;
+    console.error('DML-MD MediaFire: Failed to scrape download link:', err.message);
+    throw err;
   }
 }
 

@@ -8,8 +8,9 @@ const pool = new Pool({
 });
 
 (async () => {
-  const client = await pool.connect();
+  let client;
   try {
+    client = await pool.connect();
     console.log(`🔄 Setting up database...`);
     await client.query(`
       CREATE TABLE IF NOT EXISTS settings (
@@ -20,8 +21,9 @@ const pool = new Pool({
     console.log(`✅ Database ready!`);
   } catch (err) {
     console.error(`❌ Database setup failed: ${err}`);
+    process.exit(1);
   } finally {
-    client.release();
+    if (client) client.release();
   }
 })();
 
