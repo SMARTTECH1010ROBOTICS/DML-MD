@@ -4,10 +4,18 @@ module.exports = async (context) => {
     const { client, m } = context;
 
     try {
+        const acrHost = process.env.ACR_HOST || 'identify-ap-southeast-1.acrcloud.com';
+        const acrAccessKey = process.env.ACR_ACCESS_KEY;
+        const acrAccessSecret = process.env.ACR_ACCESS_SECRET;
+
+        if (!acrAccessKey || !acrAccessSecret) {
+            return m.reply("ACRCloud credentials are not configured. Set ACR_ACCESS_KEY and ACR_ACCESS_SECRET environment variables.");
+        }
+
         const acr = new acrcloud({
-            host: 'identify-ap-southeast-1.acrcloud.com',
-            access_key: '26afd4eec96b0f5e5ab16a7e6e05ab37',
-            access_secret: 'wXOZIqdMNZmaHJP1YDWVyeQLg579uK2CfY6hWMN8'
+            host: acrHost,
+            access_key: acrAccessKey,
+            access_secret: acrAccessSecret
         });
 
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.key } });

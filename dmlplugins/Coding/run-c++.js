@@ -1,29 +1,24 @@
+const ownerMiddleware = require('../../utility/botUtil/Ownermiddleware');
+
 module.exports = async (context) => {
-    const { m } = context;
+    await ownerMiddleware(context, async () => {
+        const { m } = context;
 
-const {c, cpp, node, python, java} = require('compile-run');
+        const {c, cpp, node, python, java} = require('compile-run');
 
-    if (m.quoted && m.quoted.text) {
-        const code = m.quoted.text;
+        if (m.quoted && m.quoted.text) {
+            const code = m.quoted.text;
 
-async function runCode() {
-  try {
-    let result = await cpp.runSource(code);
-    console.log(result);
-    m.reply(result.stdout);
-    m.reply(result.stderr);
-  } catch (err) {
-    console.log(err);
-    m.reply(err.stderr);
-  }
-}
-
-runCode();
-
-} else { 
-
-m.reply('Quote a valid and short C++ code to compile')
-
-}
-
-}
+            try {
+                let result = await cpp.runSource(code);
+                if (result.stdout) m.reply(result.stdout);
+                if (result.stderr) m.reply(result.stderr);
+            } catch (err) {
+                console.log(err);
+                m.reply(err.stderr || String(err));
+            }
+        } else {
+            m.reply('Quote a valid and short C++ code to compile');
+        }
+    });
+};

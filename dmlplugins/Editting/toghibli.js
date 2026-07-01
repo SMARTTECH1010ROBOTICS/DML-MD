@@ -66,9 +66,13 @@ ${body}
         const { url: imageUrl } = await uploadImage(media);
 
         // 4️⃣ Call Ghibli API
+        const fgsiApiKey = process.env.FGSI_API_KEY;
+        if (!fgsiApiKey) {
+            return m.reply(box("⚠️ CONFIG ERROR", "FGSI_API_KEY environment variable is not set."));
+        }
         const apiResponse = await axios.get('https://fgsi.koyeb.app/api/ai/image/toGhibli', {
             params: {
-                apikey: 'fgsiapi-2dcdfa06-6d',
+                apikey: fgsiApiKey,
                 url: imageUrl,
             },
             responseType: 'arraybuffer',

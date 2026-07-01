@@ -32,6 +32,19 @@ module.exports = {
       targetUrl = 'https://' + url;
     }
 
+    // SSRF protection: block private/internal network URLs
+    const blockedPatterns = /^https?:\/\/(localhost|127\.|10\.|172\.(1[6-9]|2\d|3[01])\.|192\.168\.|0\.0\.0\.0|::1|\[::1\]|169\.254\.)/i;
+    if (blockedPatterns.test(targetUrl)) {
+      return client.sendMessage(m.chat, {
+        text: `🛜 *GET Request*\n\n📃 *Response JSON:*\n${JSON.stringify({
+          success: false,
+          message: "Access to internal/private network addresses is blocked",
+          url: targetUrl,
+          timestamp: new Date().toISOString()
+        }, null, 2)}`
+      }, { quoted: m });
+    }
+
     try {
       /**
        * Fetch data from URL

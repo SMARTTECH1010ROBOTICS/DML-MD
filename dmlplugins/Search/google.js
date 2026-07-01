@@ -11,9 +11,18 @@ module.exports = async (context) => {
 ╰━━━━━━━━━━━━━━━━━━━╯`);
   }
 
+  const googleApiKey = process.env.GOOGLE_API_KEY;
+  const googleCx = process.env.GOOGLE_CX;
+  if (!googleApiKey || !googleCx) {
+    return m.reply(`╭━〔 ⚠️ CONFIG ERROR 〕━╮
+┃ ❌ GOOGLE_API_KEY or GOOGLE_CX not set
+┃ ➤ Configure these environment variables
+╰━━━━━━━━━━━━━━━━━━━╯`);
+  }
+
   try {
     let { data } = await axios.get(
-      `https://www.googleapis.com/customsearch/v1?q=${encodeURIComponent(text)}&key=AIzaSyDMbI3nvmQUrfjoCJYLS69Lej1hSXQjnWI&cx=baf9bdb0c631236e5`
+      `https://www.googleapis.com/customsearch/v1?q=${encodeURIComponent(text)}&key=${googleApiKey}&cx=${googleCx}`
     );
 
     if (!data.items || data.items.length === 0) {

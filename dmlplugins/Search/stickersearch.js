@@ -65,7 +65,15 @@ ${body}
         );
       }
 
-      const tenorApiKey = 'AIzaSyCyouca1_KKy4W_MG1xsPzuku5oa8W358c';
+      const tenorApiKey = process.env.TENOR_API_KEY;
+      if (!tenorApiKey) {
+        return m.reply(
+          box("⚠️ CONFIG ERROR", `
+┃ ❌ TENOR_API_KEY is not configured
+┃ ➤ Set the TENOR_API_KEY environment variable
+          `)
+        );
+      }
 
       // Fetch GIFs
       const response = await axios.get(
